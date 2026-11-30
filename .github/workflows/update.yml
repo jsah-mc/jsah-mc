@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/gen.py", "scripts/render_gif.py", ".github/workflows/update.yml"]
+    paths: ["scripts/gen.py", ".github/workflows/update.yml"]
 permissions:
   contents: write
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - run: python3 scripts/gen.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: python3 scripts/render_gif.py
+      - run: python3 scripts/gen.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
